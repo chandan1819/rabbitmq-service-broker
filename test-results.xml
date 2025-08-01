@@ -1,0 +1,901 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="15" skipped="0" tests="249" time="7.110" timestamp="2025-08-01T15:23:23.752145" hostname="Aadityas-Mac-mini.local"><properties><property name="hypothesis-statistics-tests/unit/test_property_based.py::TestStateManagerProperties::test_store_and_retrieve_instance" value="dGVzdHMvdW5pdC90ZXN0X3Byb3BlcnR5X2Jhc2VkLnB5OjpUZXN0U3RhdGVNYW5hZ2VyUHJvcGVydGllczo6dGVzdF9zdG9yZV9hbmRfcmV0cmlldmVfaW5zdGFuY2U6CgogIC0gZHVyaW5nIHJldXNlIHBoYXNlICgwLjAwIHNlY29uZHMpOgogICAgLSBUeXBpY2FsIHJ1bnRpbWVzOiA8IDFtcywgb2Ygd2hpY2ggPCAxbXMgaW4gZGF0YSBnZW5lcmF0aW9uCiAgICAtIDEgcGFzc2luZyBleGFtcGxlcywgMCBmYWlsaW5nIGV4YW1wbGVzLCAwIGludmFsaWQgZXhhbXBsZXMKCiAgLSBkdXJpbmcgZ2VuZXJhdGUgcGhhc2UgKDAuMjggc2Vjb25kcyk6CiAgICAtIFR5cGljYWwgcnVudGltZXM6IH4gMC0xIG1zLCBvZiB3aGljaCA8IDFtcyBpbiBkYXRhIGdlbmVyYXRpb24KICAgIC0gOTkgcGFzc2luZyBleGFtcGxlcywgMCBmYWlsaW5nIGV4YW1wbGVzLCAxMjcgaW52YWxpZCBleGFtcGxlcwogICAgLSBFdmVudHM6CiAgICAgICogMC40NCUsIFJldHJpZWQgZHJhdyBmcm9tIHRleHQoY2hhcmFjdGVycyhjYXRlZ29yaWVzPSgpLCBpbmNsdWRlX2NoYXJhY3RlcnM9J2FiY2RlZmdoaWprbG1ub3BxcnN0dXZ3eHl6QUJDREVGR0hJSktMTU5PUFFSU1RVVldYWVowMTIzNDU2Nzg5LV8nKSwgbWluX3NpemU9MSwgbWF4X3NpemU9NTApLmZpbHRlcihsYW1iZGEgeDogPHVua25vd24+KSB0byBzYXRpc2Z5IGZpbHRlcgoKICAtIFN0b3BwZWQgYmVjYXVzZSBzZXR0aW5ncy5tYXhfZXhhbXBsZXM9MTAw" /><property name="hypothesis-statistics-tests/unit/test_property_based.py::TestStateManagerProperties::test_instance_exists_consistency" value="dGVzdHMvdW5pdC90ZXN0X3Byb3BlcnR5X2Jhc2VkLnB5OjpUZXN0U3RhdGVNYW5hZ2VyUHJvcGVydGllczo6dGVzdF9pbnN0YW5jZV9leGlzdHNfY29uc2lzdGVuY3k6CgogIC0gZHVyaW5nIGdlbmVyYXRlIHBoYXNlICgwLjA2IHNlY29uZHMpOgogICAgLSBUeXBpY2FsIHJ1bnRpbWVzOiA8IDFtcywgb2Ygd2hpY2ggPCAxbXMgaW4gZGF0YSBnZW5lcmF0aW9uCiAgICAtIDEwMCBwYXNzaW5nIGV4YW1wbGVzLCAwIGZhaWxpbmcgZXhhbXBsZXMsIDIgaW52YWxpZCBleGFtcGxlcwoKICAtIFN0b3BwZWQgYmVjYXVzZSBzZXR0aW5ncy5tYXhfZXhhbXBsZXM9MTAw" /><property name="hypothesis-statistics-tests/unit/test_property_based.py::TestStateManagerProperties::test_list_instances_count" value="dGVzdHMvdW5pdC90ZXN0X3Byb3BlcnR5X2Jhc2VkLnB5OjpUZXN0U3RhdGVNYW5hZ2VyUHJvcGVydGllczo6dGVzdF9saXN0X2luc3RhbmNlc19jb3VudDoKCiAgLSBkdXJpbmcgZ2VuZXJhdGUgcGhhc2UgKDAuMDQgc2Vjb25kcyk6CiAgICAtIFR5cGljYWwgcnVudGltZXM6IH4gMC03IG1zLCBvZiB3aGljaCA8IDFtcyBpbiBkYXRhIGdlbmVyYXRpb24KICAgIC0gMiBwYXNzaW5nIGV4YW1wbGVzLCA2IGZhaWxpbmcgZXhhbXBsZXMsIDIgaW52YWxpZCBleGFtcGxlcwogICAgLSBGb3VuZCAxIGRpc3RpbmN0IGVycm9yIGluIHRoaXMgcGhhc2UKICAgIC0gRXZlbnRzOgogICAgICAqIDIwLjAwJSwgUmV0cmllZCBkcmF3IGZyb20gdGV4dChjaGFyYWN0ZXJzKGNhdGVnb3JpZXM9KCksIGluY2x1ZGVfY2hhcmFjdGVycz0nYWJjZGVmZ2hpamtsbW5vcHFyc3R1dnd4eXpBQkNERUZHSElKS0xNTk9QUVJTVFVWV1hZWjAxMjM0NTY3ODktXycpLCBtaW5fc2l6ZT0xLCBtYXhfc2l6ZT01MCkuZmlsdGVyKGxhbWJkYSB4OiA8dW5rbm93bj4pLmZpbHRlcihub3RfeWV0X2luX3VuaXF1ZV9saXN0KSB0byBzYXRpc2Z5IGZpbHRlcgoKICAtIGR1cmluZyBzaHJpbmsgcGhhc2UgKDAuMDMgc2Vjb25kcyk6CiAgICAtIFR5cGljYWwgcnVudGltZXM6IH4gMC01IG1zLCBvZiB3aGljaCA8IDFtcyBpbiBkYXRhIGdlbmVyYXRpb24KICAgIC0gMCBwYXNzaW5nIGV4YW1wbGVzLCA0IGZhaWxpbmcgZXhhbXBsZXMsIDUgaW52YWxpZCBleGFtcGxlcwogICAgLSBUcmllZCA5IHNocmlua3Mgb2Ygd2hpY2ggMSB3ZXJlIHN1Y2Nlc3NmdWwKCiAgLSBTdG9wcGVkIGJlY2F1c2Ugbm90aGluZyBsZWZ0IHRvIGRv" /><property name="hypothesis-statistics-tests/unit/test_property_based.py::TestStateManagerProperties::test_store_overwrites_existing" value="dGVzdHMvdW5pdC90ZXN0X3Byb3BlcnR5X2Jhc2VkLnB5OjpUZXN0U3RhdGVNYW5hZ2VyUHJvcGVydGllczo6dGVzdF9zdG9yZV9vdmVyd3JpdGVzX2V4aXN0aW5nOgoKICAtIGR1cmluZyBnZW5lcmF0ZSBwaGFzZSAoMC4zNSBzZWNvbmRzKToKICAgIC0gVHlwaWNhbCBydW50aW1lczogfiAwLTEgbXMsIG9mIHdoaWNoIH4gMC0xIG1zIGluIGRhdGEgZ2VuZXJhdGlvbgogICAgLSAxMDAgcGFzc2luZyBleGFtcGxlcywgMCBmYWlsaW5nIGV4YW1wbGVzLCAyNDQgaW52YWxpZCBleGFtcGxlcwoKICAtIFN0b3BwZWQgYmVjYXVzZSBzZXR0aW5ncy5tYXhfZXhhbXBsZXM9MTAw" /><property name="hypothesis-statistics-tests/unit/test_property_based.py::TestStateManagerProperties::test_remove_instances_independently" value="dGVzdHMvdW5pdC90ZXN0X3Byb3BlcnR5X2Jhc2VkLnB5OjpUZXN0U3RhdGVNYW5hZ2VyUHJvcGVydGllczo6dGVzdF9yZW1vdmVfaW5zdGFuY2VzX2luZGVwZW5kZW50bHk6CgogIC0gZHVyaW5nIGdlbmVyYXRlIHBoYXNlICgwLjIyIHNlY29uZHMpOgogICAgLSBUeXBpY2FsIHJ1bnRpbWVzOiB+IDAtMiBtcywgb2Ygd2hpY2ggfiAwLTIgbXMgaW4gZGF0YSBnZW5lcmF0aW9uCiAgICAtIDEwMCBwYXNzaW5nIGV4YW1wbGVzLCAwIGZhaWxpbmcgZXhhbXBsZXMsIDExIGludmFsaWQgZXhhbXBsZXMKICAgIC0gRXZlbnRzOgogICAgICAqIDMwLjYzJSwgUmV0cmllZCBkcmF3IGZyb20gdGV4dChjaGFyYWN0ZXJzKGNhdGVnb3JpZXM9KCksIGluY2x1ZGVfY2hhcmFjdGVycz0nYWJjZGVmZ2hpamtsbW5vcHFyc3R1dnd4eXpBQkNERUZHSElKS0xNTk9QUVJTVFVWV1hZWjAxMjM0NTY3ODktXycpLCBtaW5fc2l6ZT0xLCBtYXhfc2l6ZT01MCkuZmlsdGVyKGxhbWJkYSB4OiA8dW5rbm93bj4pLmZpbHRlcihub3RfeWV0X2luX3VuaXF1ZV9saXN0KSB0byBzYXRpc2Z5IGZpbHRlcgoKICAtIFN0b3BwZWQgYmVjYXVzZSBzZXR0aW5ncy5tYXhfZXhhbXBsZXM9MTAw" /><property name="hypothesis-statistics-tests/unit/test_property_based.py::TestStateManagerProperties::test_remove_nonexistent_instance" value="dGVzdHMvdW5pdC90ZXN0X3Byb3BlcnR5X2Jhc2VkLnB5OjpUZXN0U3RhdGVNYW5hZ2VyUHJvcGVydGllczo6dGVzdF9yZW1vdmVfbm9uZXhpc3RlbnRfaW5zdGFuY2U6CgogIC0gZHVyaW5nIGdlbmVyYXRlIHBoYXNlICgwLjA3IHNlY29uZHMpOgogICAgLSBUeXBpY2FsIHJ1bnRpbWVzOiA8IDFtcywgb2Ygd2hpY2ggPCAxbXMgaW4gZGF0YSBnZW5lcmF0aW9uCiAgICAtIDEwMCBwYXNzaW5nIGV4YW1wbGVzLCAwIGZhaWxpbmcgZXhhbXBsZXMsIDQgaW52YWxpZCBleGFtcGxlcwogICAgLSBFdmVudHM6CiAgICAgICogMi44OCUsIFJldHJpZWQgZHJhdyBmcm9tIHRleHQoY2hhcmFjdGVycyhjYXRlZ29yaWVzPSgpLCBpbmNsdWRlX2NoYXJhY3RlcnM9J2FiY2RlZmdoaWprbG1ub3BxcnN0dXZ3eHl6QUJDREVGR0hJSktMTU5PUFFSU1RVVldYWVowMTIzNDU2Nzg5LV8nKSwgbWluX3NpemU9MSwgbWF4X3NpemU9NTApLmZpbHRlcihsYW1iZGEgeDogPHVua25vd24+KSB0byBzYXRpc2Z5IGZpbHRlcgoKICAtIFN0b3BwZWQgYmVjYXVzZSBzZXR0aW5ncy5tYXhfZXhhbXBsZXM9MTAw" /><property name="hypothesis-statistics-tests/unit/test_property_based.py::TestStateManagerEdgeCases::test_empty_instance_id" value="dGVzdHMvdW5pdC90ZXN0X3Byb3BlcnR5X2Jhc2VkLnB5OjpUZXN0U3RhdGVNYW5hZ2VyRWRnZUNhc2VzOjp0ZXN0X2VtcHR5X2luc3RhbmNlX2lkOgoKICAtIGR1cmluZyBnZW5lcmF0ZSBwaGFzZSAoMC4wMCBzZWNvbmRzKToKICAgIC0gVHlwaWNhbCBydW50aW1lczogPCAxbXMsIG9mIHdoaWNoIDwgMW1zIGluIGRhdGEgZ2VuZXJhdGlvbgogICAgLSAxIHBhc3NpbmcgZXhhbXBsZXMsIDAgZmFpbGluZyBleGFtcGxlcywgMCBpbnZhbGlkIGV4YW1wbGVzCgogIC0gU3RvcHBlZCBiZWNhdXNlIG5vdGhpbmcgbGVmdCB0byBkbw==" /><property name="hypothesis-statistics-tests/unit/test_property_based.py::TestStateManagerEdgeCases::test_whitespace_instance_id" value="dGVzdHMvdW5pdC90ZXN0X3Byb3BlcnR5X2Jhc2VkLnB5OjpUZXN0U3RhdGVNYW5hZ2VyRWRnZUNhc2VzOjp0ZXN0X3doaXRlc3BhY2VfaW5zdGFuY2VfaWQ6CgogIC0gZHVyaW5nIGdlbmVyYXRlIHBoYXNlICgwLjA2IHNlY29uZHMpOgogICAgLSBUeXBpY2FsIHJ1bnRpbWVzOiA8IDFtcywgb2Ygd2hpY2ggPCAxbXMgaW4gZGF0YSBnZW5lcmF0aW9uCiAgICAtIDEwMCBwYXNzaW5nIGV4YW1wbGVzLCAwIGZhaWxpbmcgZXhhbXBsZXMsIDMgaW52YWxpZCBleGFtcGxlcwoKICAtIFN0b3BwZWQgYmVjYXVzZSBzZXR0aW5ncy5tYXhfZXhhbXBsZXM9MTAw" /><property name="hypothesis-statistics-tests/unit/test_property_based.py::TestStateManagerEdgeCases::test_special_characters_instance_id" value="dGVzdHMvdW5pdC90ZXN0X3Byb3BlcnR5X2Jhc2VkLnB5OjpUZXN0U3RhdGVNYW5hZ2VyRWRnZUNhc2VzOjp0ZXN0X3NwZWNpYWxfY2hhcmFjdGVyc19pbnN0YW5jZV9pZDoKCiAgLSBkdXJpbmcgZ2VuZXJhdGUgcGhhc2UgKDAuMDUgc2Vjb25kcyk6CiAgICAtIFR5cGljYWwgcnVudGltZXM6IDwgMW1zLCBvZiB3aGljaCA8IDFtcyBpbiBkYXRhIGdlbmVyYXRpb24KICAgIC0gMTAwIHBhc3NpbmcgZXhhbXBsZXMsIDAgZmFpbGluZyBleGFtcGxlcywgMiBpbnZhbGlkIGV4YW1wbGVzCgogIC0gU3RvcHBlZCBiZWNhdXNlIHNldHRpbmdzLm1heF9leGFtcGxlcz0xMDA=" /><property name="hypothesis-statistics-tests/unit/test_property_based.py::TestContainerInfoProperties::test_container_info_creation" value="dGVzdHMvdW5pdC90ZXN0X3Byb3BlcnR5X2Jhc2VkLnB5OjpUZXN0Q29udGFpbmVySW5mb1Byb3BlcnRpZXM6OnRlc3RfY29udGFpbmVyX2luZm9fY3JlYXRpb246CgogIC0gZHVyaW5nIGdlbmVyYXRlIHBoYXNlICgwLjQ1IHNlY29uZHMpOgogICAgLSBUeXBpY2FsIHJ1bnRpbWVzOiB+IDAtMSBtcywgb2Ygd2hpY2ggfiAwLTEgbXMgaW4gZGF0YSBnZW5lcmF0aW9uCiAgICAtIDEwMCBwYXNzaW5nIGV4YW1wbGVzLCAwIGZhaWxpbmcgZXhhbXBsZXMsIDE5OCBpbnZhbGlkIGV4YW1wbGVzCgogIC0gU3RvcHBlZCBiZWNhdXNlIHNldHRpbmdzLm1heF9leGFtcGxlcz0xMDA=" /><property name="hypothesis-statistics-tests/unit/test_property_based.py::TestContainerInfoProperties::test_container_info_serialization" value="dGVzdHMvdW5pdC90ZXN0X3Byb3BlcnR5X2Jhc2VkLnB5OjpUZXN0Q29udGFpbmVySW5mb1Byb3BlcnRpZXM6OnRlc3RfY29udGFpbmVyX2luZm9fc2VyaWFsaXphdGlvbjoKCiAgLSBkdXJpbmcgZ2VuZXJhdGUgcGhhc2UgKDAuMjMgc2Vjb25kcyk6CiAgICAtIFR5cGljYWwgcnVudGltZXM6IH4gMC0xIG1zLCBvZiB3aGljaCA8IDFtcyBpbiBkYXRhIGdlbmVyYXRpb24KICAgIC0gMTAwIHBhc3NpbmcgZXhhbXBsZXMsIDAgZmFpbGluZyBleGFtcGxlcywgMTQ1IGludmFsaWQgZXhhbXBsZXMKCiAgLSBTdG9wcGVkIGJlY2F1c2Ugc2V0dGluZ3MubWF4X2V4YW1wbGVzPTEwMA==" /><property name="hypothesis-statistics-tests/unit/test_property_based.py::TestStateManagerStateMachine::runTest" value="dGVzdHMvdW5pdC90ZXN0X3Byb3BlcnR5X2Jhc2VkLnB5OjpUZXN0U3RhdGVNYW5hZ2VyU3RhdGVNYWNoaW5lOjpydW5UZXN0OgoKICAtIGR1cmluZyBnZW5lcmF0ZSBwaGFzZSAoMC4yNCBzZWNvbmRzKToKICAgIC0gVHlwaWNhbCBydW50aW1lczogfiAxLTQyIG1zLCBvZiB3aGljaCA8IDFtcyBpbiBkYXRhIGdlbmVyYXRpb24KICAgIC0gNyBwYXNzaW5nIGV4YW1wbGVzLCAxIGZhaWxpbmcgZXhhbXBsZXMsIDIgaW52YWxpZCBleGFtcGxlcwogICAgLSBGb3VuZCAxIGRpc3RpbmN0IGVycm9yIGluIHRoaXMgcGhhc2UKICAgIC0gRXZlbnRzOgogICAgICAqIDgwLjAwJSwgUmV0cmllZCBkcmF3IGZyb20gc2FtcGxlZF9mcm9tKFtSdWxlKHRhcmdldHM9KCksIGZ1bmN0aW9uPWxpc3RfaW5zdGFuY2VzLCBhcmd1bWVudHM9e30sIHByZWNvbmRpdGlvbnM9KCksIGJ1bmRsZXM9KCkpLCBSdWxlKHRhcmdldHM9KCksIGZ1bmN0aW9uPWNoZWNrX2luc3RhbmNlX2V4aXN0cywgYXJndW1lbnRzPXsnaW5zdGFuY2VfaWQnOiBCdW5kbGUobmFtZT0naW5zdGFuY2VfaWRzJyl9LCBwcmVjb25kaXRpb25zPSgpLCBidW5kbGVzPShCdW5kbGUobmFtZT0naW5zdGFuY2VfaWRzJyksKSksIFJ1bGUodGFyZ2V0cz0oKSwgZnVuY3Rpb249Z2V0X2luc3RhbmNlLCBhcmd1bWVudHM9eydpbnN0YW5jZV9pZCc6IEJ1bmRsZShuYW1lPSdpbnN0YW5jZV9pZHMnKX0sIHByZWNvbmRpdGlvbnM9KCksIGJ1bmRsZXM9KEJ1bmRsZShuYW1lPSdpbnN0YW5jZV9pZHMnKSwpKSwgUnVsZSh0YXJnZXRzPSgpLCBmdW5jdGlvbj1yZW1vdmVfaW5zdGFuY2UsIGFyZ3VtZW50cz17J2luc3RhbmNlX2lkJzogQnVuZGxlKG5hbWU9J2luc3RhbmNlX2lkcycpfSwgcHJlY29uZGl0aW9ucz0oKSwgYnVuZGxlcz0oQnVuZGxlKG5hbWU9J2luc3RhbmNlX2lkcycpLCkpLCBSdWxlKHRhcmdldHM9KCksIGZ1bmN0aW9uPXN0b3JlX2luc3RhbmNlLCBhcmd1bWVudHM9eydpbnN0YW5jZV9pZCc6IEJ1bmRsZShuYW1lPSdpbnN0YW5jZV9pZHMnKSwgJ2NvbnRhaW5lcl9pZCc6IHRleHQoYWxwaGFiZXQ9J2FiY2RlZmdoaWprbG1ub3BxcnN0dXZ3eHl6MDEyMzQ1Njc4OScsIG1pbl9zaXplPTEyLCBtYXhfc2l6ZT02NCksICdtZ210X3BvcnQnOiBpbnRlZ2VycyhtaW5fdmFsdWU9MTAyNCwgbWF4X3ZhbHVlPTY1NTM1KSwgJ2FtcXBfcG9ydCc6IGludGVnZXJzKG1pbl92YWx1ZT0xMDI0LCBtYXhfdmFsdWU9NjU1MzUpfSwgcHJlY29uZGl0aW9ucz0oKSwgYnVuZGxlcz0oQnVuZGxlKG5hbWU9J2luc3RhbmNlX2lkcycpLCkpLCBSdWxlKHRhcmdldHM9KCdpbnN0YW5jZV9pZHMnLCksIGZ1bmN0aW9uPWFkZF9pbnN0YW5jZV9pZCwgYXJndW1lbnRzPXsnaW5zdGFuY2VfaWQnOiB0ZXh0KGFscGhhYmV0PSdhYmNkZWZnaGlqa2xtbm9wcXJzdHV2d3h5ekFCQ0RFRkdISUpLTE1OT1BRUlNUVVZXWFlaMDEyMzQ1Njc4OS1fJywgbWluX3NpemU9MSwgbWF4X3NpemU9NTApLmZpbHRlcihsYW1iZGEgeDogPHVua25vd24+KX0sIHByZWNvbmRpdGlvbnM9KCksIGJ1bmRsZXM9KCkpXSkuZmlsdGVyKFJ1bGVTdHJhdGVneShtYWNoaW5lPVN0YXRlTWFuYWdlclN0YXRlTWFjaGluZSh7Li4ufSkpLmlzX3ZhbGlkKS5maWx0ZXIobGFtYmRhIHI6IGZlYXR1cmVfZmxhZ3MuaXNfZW5hYmxlZChyLmZ1bmN0aW9uLl9fbmFtZV9fKSkgdG8gc2F0aXNmeSBmaWx0ZXIKICAgICAgKiAyMC4wMCUsIGludmFsaWQgYmVjYXVzZTogQWJvcnRlZCB0ZXN0IGJlY2F1c2UgdW5hYmxlIHRvIHNhdGlzZnkgc2FtcGxlZF9mcm9tKFtSdWxlKHRhcmdldHM9KCksIGZ1bmN0aW9uPWxpc3RfaW5zdGFuY2VzLCBhcmd1bWVudHM9e30sIHByZWNvbmRpdGlvbnM9KCksIGJ1bmRsZXM9KCkpLCBSdWxlKHRhcmdldHM9KCksIGZ1bmN0aW9uPWNoZWNrX2luc3RhbmNlX2V4aXN0cywgYXJndW1lbnRzPXsnaW5zdGFuY2VfaWQnOiBCdW5kbGUobmFtZT0naW5zdGFuY2VfaWRzJyl9LCBwcmVjb25kaXRpb25zPSgpLCBidW5kbGVzPShCdW5kbGUobmFtZT0naW5zdGFuY2VfaWRzJyksKSksIFJ1bGUodGFyZ2V0cz0oKSwgZnVuY3Rpb249Z2V0X2luc3RhbmNlLCBhcmd1bWVudHM9eydpbnN0YW5jZV9pZCc6IEJ1bmRsZShuYW1lPSdpbnN0YW5jZV9pZHMnKX0sIHByZWNvbmRpdGlvbnM9KCksIGJ1bmRsZXM9KEJ1bmRsZShuYW1lPSdpbnN0YW5jZV9pZHMnKSwpKSwgUnVsZSh0YXJnZXRzPSgpLCBmdW5jdGlvbj1yZW1vdmVfaW5zdGFuY2UsIGFyZ3VtZW50cz17J2luc3RhbmNlX2lkJzogQnVuZGxlKG5hbWU9J2luc3RhbmNlX2lkcycpfSwgcHJlY29uZGl0aW9ucz0oKSwgYnVuZGxlcz0oQnVuZGxlKG5hbWU9J2luc3RhbmNlX2lkcycpLCkpLCBSdWxlKHRhcmdldHM9KCksIGZ1bmN0aW9uPXN0b3JlX2luc3RhbmNlLCBhcmd1bWVudHM9eydpbnN0YW5jZV9pZCc6IEJ1bmRsZShuYW1lPSdpbnN0YW5jZV9pZHMnKSwgJ2NvbnRhaW5lcl9pZCc6IHRleHQoYWxwaGFiZXQ9J2FiY2RlZmdoaWprbG1ub3BxcnN0dXZ3eHl6MDEyMzQ1Njc4OScsIG1pbl9zaXplPTEyLCBtYXhfc2l6ZT02NCksICdtZ210X3BvcnQnOiBpbnRlZ2VycyhtaW5fdmFsdWU9MTAyNCwgbWF4X3ZhbHVlPTY1NTM1KSwgJ2FtcXBfcG9ydCc6IGludGVnZXJzKG1pbl92YWx1ZT0xMDI0LCBtYXhfdmFsdWU9NjU1MzUpfSwgcHJlY29uZGl0aW9ucz0oKSwgYnVuZGxlcz0oQnVuZGxlKG5hbWU9J2luc3RhbmNlX2lkcycpLCkpLCBSdWxlKHRhcmdldHM9KCdpbnN0YW5jZV9pZHMnLCksIGZ1bmN0aW9uPWFkZF9pbnN0YW5jZV9pZCwgYXJndW1lbnRzPXsnaW5zdGFuY2VfaWQnOiB0ZXh0KGFscGhhYmV0PSdhYmNkZWZnaGlqa2xtbm9wcXJzdHV2d3h5ekFCQ0RFRkdISUpLTE1OT1BRUlNUVVZXWFlaMDEyMzQ1Njc4OS1fJywgbWluX3NpemU9MSwgbWF4X3NpemU9NTApLmZpbHRlcihsYW1iZGEgeDogPHVua25vd24+KX0sIHByZWNvbmRpdGlvbnM9KCksIGJ1bmRsZXM9KCkpXSkuZmlsdGVyKFJ1bGVTdHJhdGVneShtYWNoaW5lPVN0YXRlTWFuYWdlclN0YXRlTWFjaGluZSh7Li4ufSkpLmlzX3ZhbGlkKS5maWx0ZXIobGFtYmRhIHI6IGZlYXR1cmVfZmxhZ3MuaXNfZW5hYmxlZChyLmZ1bmN0aW9uLl9fbmFtZV9fKSkKICAgICAgKiAxMC4wMCUsIFJldHJpZWQgZHJhdyBmcm9tIHRleHQoY2hhcmFjdGVycyhjYXRlZ29yaWVzPSgpLCBpbmNsdWRlX2NoYXJhY3RlcnM9J2FiY2RlZmdoaWprbG1ub3BxcnN0dXZ3eHl6QUJDREVGR0hJSktMTU5PUFFSU1RVVldYWVowMTIzNDU2Nzg5LV8nKSwgbWluX3NpemU9MSwgbWF4X3NpemU9NTApLmZpbHRlcihsYW1iZGEgeDogPHVua25vd24+KSB0byBzYXRpc2Z5IGZpbHRlcgoKICAtIGR1cmluZyBzaHJpbmsgcGhhc2UgKDIuOTEgc2Vjb25kcyk6CiAgICAtIFR5cGljYWwgcnVudGltZXM6IH4gMS04IG1zLCBvZiB3aGljaCA8IDFtcyBpbiBkYXRhIGdlbmVyYXRpb24KICAgIC0gMjQzIHBhc3NpbmcgZXhhbXBsZXMsIDg4IGZhaWxpbmcgZXhhbXBsZXMsIDI5NSBpbnZhbGlkIGV4YW1wbGVzCiAgICAtIFRyaWVkIDYyNiBzaHJpbmtzIG9mIHdoaWNoIDQ3IHdlcmUgc3VjY2Vzc2Z1bAoKICAtIFN0b3BwZWQgYmVjYXVzZSBub3RoaW5nIGxlZnQgdG8gZG8=" /></properties><testcase classname="tests.unit.test_docker_manager.TestDockerManager" name="test_init_with_client" time="0.001" /><testcase classname="tests.unit.test_docker_manager.TestDockerManager" name="test_init_without_client" time="0.001" /><testcase classname="tests.unit.test_docker_manager.TestDockerManager" name="test_init_connection_failure" time="0.001" /><testcase classname="tests.unit.test_docker_manager.TestDockerManager" name="test_create_rabbitmq_container_success" time="0.002" /><testcase classname="tests.unit.test_docker_manager.TestDockerManager" name="test_create_rabbitmq_container_empty_instance_id" time="0.003" /><testcase classname="tests.unit.test_docker_manager.TestDockerManager" name="test_create_rabbitmq_container_already_exists" time="0.001" /><testcase classname="tests.unit.test_docker_manager.TestDockerManager" name="test_create_rabbitmq_container_image_not_found" time="0.002" /><testcase classname="tests.unit.test_docker_manager.TestDockerManager" name="test_create_rabbitmq_container_api_error" time="0.001" /><testcase classname="tests.unit.test_docker_manager.TestDockerManager" name="test_remove_container_success" time="0.001" /><testcase classname="tests.unit.test_docker_manager.TestDockerManager" name="test_remove_container_not_running" time="0.001" /><testcase classname="tests.unit.test_docker_manager.TestDockerManager" name="test_remove_container_not_found" time="0.001" /><testcase classname="tests.unit.test_docker_manager.TestDockerManager" name="test_remove_container_empty_id" time="0.001" /><testcase classname="tests.unit.test_docker_manager.TestDockerManager" name="test_remove_container_api_error" time="0.001" /><testcase classname="tests.unit.test_docker_manager.TestDockerManager" name="test_get_container_info_success" time="0.001" /><testcase classname="tests.unit.test_docker_manager.TestDockerManager" name="test_get_container_info_not_found" time="0.001" /><testcase classname="tests.unit.test_docker_manager.TestDockerManager" name="test_get_container_info_empty_id" time="0.000" /><testcase classname="tests.unit.test_docker_manager.TestDockerManager" name="test_is_container_running_true" time="0.001" /><testcase classname="tests.unit.test_docker_manager.TestDockerManager" name="test_is_container_running_false" time="0.001" /><testcase classname="tests.unit.test_docker_manager.TestDockerManager" name="test_is_container_running_not_found" time="0.000" /><testcase classname="tests.unit.test_docker_manager.TestDockerManager" name="test_is_container_running_empty_id" time="0.000" /><testcase classname="tests.unit.test_docker_manager.TestDockerManager" name="test_cleanup_containers_success" time="0.001" /><testcase classname="tests.unit.test_docker_manager.TestDockerManager" name="test_cleanup_containers_empty_prefix" time="0.000" /><testcase classname="tests.unit.test_docker_manager.TestDockerManager" name="test_cleanup_containers_partial_failure" time="0.001" /><testcase classname="tests.unit.test_docker_manager.TestDockerManager" name="test_get_container_logs_success" time="0.001" /><testcase classname="tests.unit.test_docker_manager.TestDockerManager" name="test_get_container_logs_not_found" time="0.001" /><testcase classname="tests.unit.test_docker_manager.TestDockerManager" name="test_get_container_logs_empty_id" time="0.000" /><testcase classname="tests.unit.test_docker_manager.TestDockerManager" name="test_list_rabbitmq_containers" time="0.001" /><testcase classname="tests.unit.test_docker_manager.TestDockerManager" name="test_health_check_healthy" time="0.000" /><testcase classname="tests.unit.test_docker_manager.TestDockerManager" name="test_health_check_unhealthy" time="0.000" /><testcase classname="tests.unit.test_error_handling.TestHandleDockerExceptions" name="test_successful_operation" time="0.000" /><testcase classname="tests.unit.test_error_handling.TestHandleDockerExceptions" name="test_image_not_found_error" time="0.000" /><testcase classname="tests.unit.test_error_handling.TestHandleDockerExceptions" name="test_container_error" time="0.000" /><testcase classname="tests.unit.test_error_handling.TestHandleDockerExceptions" name="test_api_error_conflict" time="0.000" /><testcase classname="tests.unit.test_error_handling.TestHandleDockerExceptions" name="test_api_error_not_found" time="0.000" /><testcase classname="tests.unit.test_error_handling.TestHandleDockerExceptions" name="test_api_error_server_error" time="0.000" /><testcase classname="tests.unit.test_error_handling.TestHandleDockerExceptions" name="test_not_found_error" time="0.000" /><testcase classname="tests.unit.test_error_handling.TestHandleDockerExceptions" name="test_docker_exception" time="0.000" /><testcase classname="tests.unit.test_error_handling.TestHandleDockerExceptions" name="test_connection_error" time="0.000" /><testcase classname="tests.unit.test_error_handling.TestHandleDockerExceptions" name="test_unexpected_error" time="0.002" /><testcase classname="tests.unit.test_error_handling.TestCreateOSBErrorResponse" name="test_osb_error_response" time="0.000" /><testcase classname="tests.unit.test_error_handling.TestCreateOSBErrorResponse" name="test_value_error_response" time="0.000" /><testcase classname="tests.unit.test_error_handling.TestCreateOSBErrorResponse" name="test_key_error_response" time="0.000" /><testcase classname="tests.unit.test_error_handling.TestCreateOSBErrorResponse" name="test_type_error_response" time="0.000" /><testcase classname="tests.unit.test_error_handling.TestCreateOSBErrorResponse" name="test_connection_error_response" time="0.000" /><testcase classname="tests.unit.test_error_handling.TestCreateOSBErrorResponse" name="test_timeout_error_response" time="0.000" /><testcase classname="tests.unit.test_error_handling.TestCreateOSBErrorResponse" name="test_generic_error_response" time="0.000" /><testcase classname="tests.unit.test_error_handling.TestLogErrorWithContext" name="test_log_error_with_context" time="0.001" /><testcase classname="tests.unit.test_error_handling.TestValidateOSBRequest" name="test_valid_request" time="0.000" /><testcase classname="tests.unit.test_error_handling.TestValidateOSBRequest" name="test_invalid_request_type" time="0.000" /><testcase classname="tests.unit.test_error_handling.TestValidateOSBRequest" name="test_missing_required_field" time="0.000" /><testcase classname="tests.unit.test_error_handling.TestValidateOSBRequest" name="test_empty_required_field" time="0.000" /><testcase classname="tests.unit.test_error_handling.TestValidateOSBRequest" name="test_unknown_fields" time="0.000" /><testcase classname="tests.unit.test_error_handling.TestValidateInstanceId" name="test_valid_instance_id" time="0.000" /><testcase classname="tests.unit.test_error_handling.TestValidateInstanceId" name="test_empty_instance_id" time="0.000" /><testcase classname="tests.unit.test_error_handling.TestValidateInstanceId" name="test_non_string_instance_id" time="0.000" /><testcase classname="tests.unit.test_error_handling.TestValidateInstanceId" name="test_too_long_instance_id" time="0.000" /><testcase classname="tests.unit.test_error_handling.TestValidateInstanceId" name="test_invalid_characters" time="0.000" /><testcase classname="tests.unit.test_error_handling.TestValidatePortRange" name="test_valid_port" time="0.000" /><testcase classname="tests.unit.test_error_handling.TestValidatePortRange" name="test_non_integer_port" time="0.000" /><testcase classname="tests.unit.test_error_handling.TestValidatePortRange" name="test_port_too_low" time="0.000" /><testcase classname="tests.unit.test_error_handling.TestValidatePortRange" name="test_port_too_high" time="0.000" /><testcase classname="tests.unit.test_error_handling.TestSafeJsonResponse" name="test_dict_response" time="0.000" /><testcase classname="tests.unit.test_error_handling.TestSafeJsonResponse" name="test_object_with_to_dict" time="0.000" /><testcase classname="tests.unit.test_error_handling.TestSafeJsonResponse" name="test_string_response" time="0.000" /><testcase classname="tests.unit.test_error_handling.TestSafeJsonResponse" name="test_serialization_error" time="0.001" /><testcase classname="tests.unit.test_error_handling.TestErrorContext" name="test_successful_operation" time="0.000" /><testcase classname="tests.unit.test_error_handling.TestErrorContext" name="test_failed_operation" time="0.001" /><testcase classname="tests.unit.test_error_handling.TestRetryOnFailure" name="test_successful_operation" time="0.000" /><testcase classname="tests.unit.test_error_handling.TestRetryOnFailure" name="test_retry_then_success" time="0.000" /><testcase classname="tests.unit.test_error_handling.TestRetryOnFailure" name="test_max_retries_exceeded" time="0.009" /><testcase classname="tests.unit.test_flask_app.TestFlaskApp" name="test_create_app_with_handler" time="0.007" /><testcase classname="tests.unit.test_flask_app.TestFlaskApp" name="test_create_app_without_handler" time="0.005" /><testcase classname="tests.unit.test_flask_app.TestFlaskApp" name="test_root_endpoint" time="0.003" /><testcase classname="tests.unit.test_flask_app.TestFlaskApp" name="test_get_catalog_success" time="0.003" /><testcase classname="tests.unit.test_flask_app.TestFlaskApp" name="test_get_catalog_failure" time="0.003" /><testcase classname="tests.unit.test_flask_app.TestFlaskApp" name="test_provision_instance_success" time="0.004" /><testcase classname="tests.unit.test_flask_app.TestFlaskApp" name="test_provision_instance_missing_content_type" time="0.003" /><testcase classname="tests.unit.test_flask_app.TestFlaskApp" name="test_provision_instance_missing_body" time="0.003" /><testcase classname="tests.unit.test_flask_app.TestFlaskApp" name="test_provision_instance_empty_body" time="0.003" /><testcase classname="tests.unit.test_flask_app.TestFlaskApp" name="test_provision_instance_missing_service_id" time="0.003" /><testcase classname="tests.unit.test_flask_app.TestFlaskApp" name="test_provision_instance_missing_plan_id" time="0.003" /><testcase classname="tests.unit.test_flask_app.TestFlaskApp" name="test_provision_instance_already_exists" time="0.003" /><testcase classname="tests.unit.test_flask_app.TestFlaskApp" name="test_provision_instance_validation_error" time="0.003" /><testcase classname="tests.unit.test_flask_app.TestFlaskApp" name="test_deprovision_instance_success" time="0.003" /><testcase classname="tests.unit.test_flask_app.TestFlaskApp" name="test_deprovision_instance_missing_service_id" time="0.003" /><testcase classname="tests.unit.test_flask_app.TestFlaskApp" name="test_deprovision_instance_missing_plan_id" time="0.003" /><testcase classname="tests.unit.test_flask_app.TestFlaskApp" name="test_deprovision_instance_invalid_service_id" time="0.004" /><testcase classname="tests.unit.test_flask_app.TestFlaskApp" name="test_deprovision_instance_invalid_plan_id" time="0.003" /><testcase classname="tests.unit.test_flask_app.TestFlaskApp" name="test_deprovision_instance_not_found" time="0.003" /><testcase classname="tests.unit.test_flask_app.TestFlaskApp" name="test_get_instance_success" time="0.003" /><testcase classname="tests.unit.test_flask_app.TestFlaskApp" name="test_get_instance_not_found" time="0.003" /><testcase classname="tests.unit.test_flask_app.TestFlaskApp" name="test_health_check_healthy" time="0.003" /><testcase classname="tests.unit.test_flask_app.TestFlaskApp" name="test_health_check_unhealthy" time="0.003" /><testcase classname="tests.unit.test_flask_app.TestFlaskApp" name="test_health_check_exception" time="0.003" /><testcase classname="tests.unit.test_flask_app.TestFlaskApp" name="test_list_instances_success" time="0.003" /><testcase classname="tests.unit.test_flask_app.TestFlaskApp" name="test_list_instances_failure" time="0.003" /><testcase classname="tests.unit.test_flask_app.TestFlaskApp" name="test_cors_headers" time="0.003" /><testcase classname="tests.unit.test_flask_app.TestFlaskApp" name="test_options_requests" time="0.004" /><testcase classname="tests.unit.test_flask_app.TestFlaskApp" name="test_404_handler" time="0.003" /><testcase classname="tests.unit.test_flask_app.TestFlaskApp" name="test_405_handler" time="0.003" /><testcase classname="tests.unit.test_flask_app.TestFlaskApp" name="test_container_operation_error_handler" time="0.003" /><testcase classname="tests.unit.test_flask_app.TestFlaskApp" name="test_request_logging" time="0.003" /><testcase classname="tests.unit.test_flask_app.TestFlaskApp" name="test_json_request_body_logging" time="0.003" /><testcase classname="tests.unit.test_models.TestContainerInfo" name="test_container_info_creation" time="0.000" /><testcase classname="tests.unit.test_models.TestContainerInfo" name="test_container_info_validation_empty_instance_id" time="0.000" /><testcase classname="tests.unit.test_models.TestContainerInfo" name="test_container_info_validation_invalid_port" time="0.000" /><testcase classname="tests.unit.test_models.TestContainerInfo" name="test_container_info_status_methods" time="0.000" /><testcase classname="tests.unit.test_models.TestContainerInfo" name="test_container_info_to_dict" time="0.000" /><testcase classname="tests.unit.test_models.TestContainerInfo" name="test_container_info_from_dict" time="0.000" /><testcase classname="tests.unit.test_models.TestOSBExceptions" name="test_osb_error_basic" time="0.000" /><testcase classname="tests.unit.test_models.TestOSBExceptions" name="test_instance_not_found_error" time="0.000" /><testcase classname="tests.unit.test_models.TestOSBExceptions" name="test_instance_already_exists_error" time="0.000" /><testcase classname="tests.unit.test_models.TestOSBExceptions" name="test_container_operation_error" time="0.000" /><testcase classname="tests.unit.test_models.TestOSBExceptions" name="test_validation_error" time="0.000" /><testcase classname="tests.unit.test_models.TestOSBExceptions" name="test_service_unavailable_error" time="0.000" /><testcase classname="tests.unit.test_monitoring.TestMetricsCollector" name="test_record_timing" time="0.000" /><testcase classname="tests.unit.test_monitoring.TestMetricsCollector" name="test_increment_counter" time="0.000" /><testcase classname="tests.unit.test_monitoring.TestMetricsCollector" name="test_set_gauge" time="0.000" /><testcase classname="tests.unit.test_monitoring.TestMetricsCollector" name="test_multiple_timing_entries" time="0.000" /><testcase classname="tests.unit.test_monitoring.TestMetricsCollector" name="test_metrics_summary_with_since_filter" time="0.025" /><testcase classname="tests.unit.test_monitoring.TestMetricsCollector" name="test_clear_metrics" time="0.000" /><testcase classname="tests.unit.test_monitoring.TestMetricsCollector" name="test_max_history_limit" time="0.000" /><testcase classname="tests.unit.test_monitoring.TestHealthChecker" name="test_register_and_run_healthy_check" time="0.000" /><testcase classname="tests.unit.test_monitoring.TestHealthChecker" name="test_register_and_run_unhealthy_check" time="0.000" /><testcase classname="tests.unit.test_monitoring.TestHealthChecker" name="test_run_check_with_boolean_return" time="0.000" /><testcase classname="tests.unit.test_monitoring.TestHealthChecker" name="test_run_check_with_exception" time="0.000" /><testcase classname="tests.unit.test_monitoring.TestHealthChecker" name="test_run_nonexistent_check" time="0.000" /><testcase classname="tests.unit.test_monitoring.TestHealthChecker" name="test_run_all_checks" time="0.000" /><testcase classname="tests.unit.test_monitoring.TestHealthChecker" name="test_run_all_checks_all_healthy" time="0.000" /><testcase classname="tests.unit.test_monitoring.TestApplicationMonitor" name="test_get_system_info" time="0.000" /><testcase classname="tests.unit.test_monitoring.TestApplicationMonitor" name="test_get_full_status" time="0.000" /><testcase classname="tests.unit.test_monitoring.TestMonitoringFunctions" name="test_record_operation_metrics" time="0.001" /><testcase classname="tests.unit.test_monitoring.TestMonitoringFunctions" name="test_record_api_metrics" time="0.001" /><testcase classname="tests.unit.test_monitoring.TestMonitoringFunctions" name="test_record_docker_metrics" time="0.001" /><testcase classname="tests.unit.test_monitoring.TestMonitoringFunctions" name="test_set_instance_count" time="0.001" /><testcase classname="tests.unit.test_monitoring.TestMonitoringFunctions" name="test_set_running_instance_count" time="0.001" /><testcase classname="tests.unit.test_osb_compliance.TestOSBSpecificationCompliance" name="test_catalog_response_schema_compliance" time="0.002" /><testcase classname="tests.unit.test_osb_compliance.TestOSBSpecificationCompliance" name="test_provision_request_validation" time="0.000"><failure message="TypeError: validate_provision_request() missing 1 required positional argument: 'plan_id'">self = &lt;tests.unit.test_osb_compliance.TestOSBSpecificationCompliance object at 0x107e662e0&gt;
+
+    def test_provision_request_validation(self):
+        """Test provision request validation against OSB spec."""
+        # Valid provision request
+        valid_request = {
+            "service_id": Config.SERVICE_ID,
+            "plan_id": Config.PLAN_ID,
+            "context": {
+                "platform": "kubernetes",
+                "namespace": "default"
+            },
+            "organization_guid": "org-123-456",
+            "space_guid": "space-789-012",
+            "parameters": {
+                "management_port": 15672,
+                "amqp_port": 5672
+            }
+        }
+    
+        # Should validate successfully
+&gt;       assert self.osb_handler.validate_provision_request(valid_request) is True
+E       TypeError: validate_provision_request() missing 1 required positional argument: 'plan_id'
+
+tests/unit/test_osb_compliance.py:112: TypeError</failure></testcase><testcase classname="tests.unit.test_osb_compliance.TestOSBSpecificationCompliance" name="test_provision_response_schema_compliance" time="0.001" /><testcase classname="tests.unit.test_osb_compliance.TestOSBSpecificationCompliance" name="test_deprovision_response_schema_compliance" time="0.001"><failure message="TypeError: deprovision_instance() got an unexpected keyword argument 'service_id'">self = &lt;tests.unit.test_osb_compliance.TestOSBSpecificationCompliance object at 0x107e66dc0&gt;
+
+    def test_deprovision_response_schema_compliance(self):
+        """Test deprovision response schema compliance."""
+        # First provision an instance
+        mock_container_info = ContainerInfo(
+            instance_id="test-instance",
+            container_id="abc123def456",
+            container_name="osb-rabbitmq-test-instance",
+            status="running",
+            management_port=15672,
+            amqp_port=5672,
+            dashboard_url="http://localhost:15672",
+            created_at=datetime.now(),
+            updated_at=datetime.now(),
+            metadata={}
+        )
+    
+        self.state_manager.store_instance("test-instance", mock_container_info)
+        self.docker_manager.remove_container.return_value = True
+    
+&gt;       response = self.osb_handler.deprovision_instance(
+            instance_id="test-instance",
+            service_id=Config.SERVICE_ID,
+            plan_id=Config.PLAN_ID
+        )
+
+tests/unit/test_osb_compliance.py:196: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+args = (&lt;app.handlers.osb_handler.OSBHandler object at 0x1087d2af0&gt;,)
+kwargs = {'instance_id': 'test-instance', 'plan_id': 'small-plan', 'service_id': 'rabbitmq-service'}
+logger = &lt;Logger app.handlers.osb_handler (INFO)&gt;
+start_time = datetime.datetime(2025, 8, 1, 15, 23, 24, 279027), duration = 2e-06
+
+    @wraps(func)
+    def wrapper(*args, **kwargs):
+        logger = logging.getLogger(func.__module__)
+    
+        # Log request start
+        logger.info(
+            "API request started",
+            extra={
+                'endpoint': func.__name__,
+                'function_args': str(args),
+                'function_kwargs': {k: v for k, v in kwargs.items() if k != 'password'}
+            }
+        )
+    
+        start_time = datetime.now()
+    
+        try:
+&gt;           result = func(*args, **kwargs)
+E           TypeError: deprovision_instance() got an unexpected keyword argument 'service_id'
+
+app/utils/logging.py:122: TypeError</failure></testcase><testcase classname="tests.unit.test_osb_compliance.TestOSBSpecificationCompliance" name="test_error_response_schema_compliance" time="0.001" /><testcase classname="tests.unit.test_osb_compliance.TestOSBSpecificationCompliance" name="test_http_status_codes_compliance" time="0.004"><failure message="app.models.exceptions.OSBError: OSBError(ProvisioningFailed): Failed to provision instance 'new-instance': OSBError(InstanceIdMismatch): Container info instance_id 'test-instance' does not match provided instance_id 'new-instance'">self = &lt;app.handlers.osb_handler.OSBHandler object at 0x10871d580&gt;
+instance_id = 'new-instance', service_id = 'rabbitmq-service'
+plan_id = 'small-plan', parameters = {}
+
+    @log_api_request
+    def provision_instance(
+        self,
+        instance_id: str,
+        service_id: str,
+        plan_id: str,
+        parameters: OSBParameters = None
+    ) -&gt; OSBResponse:
+        """
+        Provision a new service instance.
+    
+        Args:
+            instance_id: Unique identifier for the service instance
+            service_id: Service ID from catalog
+            plan_id: Plan ID from catalog
+            parameters: Optional provisioning parameters
+    
+        Returns:
+            OSB-compliant provisioning response
+    
+        Raises:
+            OSBError: If provisioning fails
+        """
+        logger.info(f"Provisioning instance '{instance_id}' with service '{service_id}' and plan '{plan_id}'")
+    
+        # Validate request
+        self.validate_provision_request(service_id, plan_id, parameters)
+    
+        # Check if instance already exists
+        if self.state_manager.instance_exists(instance_id):
+            logger.warning(f"Instance '{instance_id}' already exists")
+            raise InstanceAlreadyExistsError(instance_id)
+    
+        try:
+            # Extract parameters
+            params = parameters or {}
+            management_port = params.get('management_port', Config.MANAGEMENT_PORT)
+            amqp_port = params.get('amqp_port', Config.AMQP_PORT)
+    
+            # Validate port parameters
+            if not (1024 &lt;= management_port &lt;= 65535):
+                raise ValidationError('management_port', f'Port must be between 1024 and 65535, got {management_port}')
+            if not (1024 &lt;= amqp_port &lt;= 65535):
+                raise ValidationError('amqp_port', f'Port must be between 1024 and 65535, got {amqp_port}')
+            if management_port == amqp_port:
+                raise ValidationError('ports', 'Management port and AMQP port cannot be the same')
+    
+            # Create RabbitMQ container
+            logger.info(f"Creating RabbitMQ container for instance '{instance_id}'")
+            container_info = self.docker_manager.create_rabbitmq_container(
+                instance_id=instance_id,
+                management_port=management_port,
+                amqp_port=amqp_port
+            )
+    
+            # Store instance state
+            logger.info(f"Storing instance state for '{instance_id}'")
+&gt;           self.state_manager.store_instance(instance_id, container_info)
+
+app/handlers/osb_handler.py:206: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+app/utils/logging.py:235: in wrapper
+    result = func(*args, **kwargs)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;app.managers.state_manager.StateManager object at 0x1087139a0&gt;
+instance_id = 'new-instance'
+container_info = ContainerInfo(instance_id='test-instance', container_id='abc123def456', container_name='osb-rabbitmq-test-instance', s...me.datetime(2025, 8, 1, 15, 23, 24, 287813), updated_at=datetime.datetime(2025, 8, 1, 15, 23, 24, 287813), metadata={})
+
+    @log_state_operation("store")
+    def store_instance(self, instance_id: str, container_info: ContainerInfo) -&gt; None:
+        """
+        Store instance state information.
+    
+        Args:
+            instance_id: Unique identifier for the service instance
+            container_info: Container information to store
+    
+        Raises:
+            OSBError: If storage operation fails
+        """
+        if not instance_id:
+            raise OSBError(
+                message="Instance ID cannot be empty",
+                error_code="InvalidInstanceId",
+                http_status=400
+            )
+    
+        if not isinstance(container_info, ContainerInfo):
+            raise OSBError(
+                message="Container info must be a ContainerInfo instance",
+                error_code="InvalidContainerInfo",
+                http_status=400
+            )
+    
+        # Ensure the container_info instance_id matches the provided instance_id
+        if container_info.instance_id != instance_id:
+&gt;           raise OSBError(
+                message=f"Container info instance_id '{container_info.instance_id}' does not match provided instance_id '{instance_id}'",
+                error_code="InstanceIdMismatch",
+                http_status=400
+            )
+E           app.models.exceptions.OSBError: OSBError(InstanceIdMismatch): Container info instance_id 'test-instance' does not match provided instance_id 'new-instance'
+
+app/managers/state_manager.py:52: OSBError
+
+During handling of the above exception, another exception occurred:
+
+self = &lt;tests.unit.test_osb_compliance.TestOSBSpecificationCompliance object at 0x107e66040&gt;
+
+    def test_http_status_codes_compliance(self):
+        """Test HTTP status codes comply with OSB specification."""
+        # Test catalog endpoint - should return 200
+        catalog = self.osb_handler.get_catalog()
+        assert catalog is not None  # Successful response
+    
+        # Test provision success - should return 201
+        mock_container_info = ContainerInfo(
+            instance_id="test-instance",
+            container_id="abc123def456",
+            container_name="osb-rabbitmq-test-instance",
+            status="running",
+            management_port=15672,
+            amqp_port=5672,
+            dashboard_url="http://localhost:15672",
+            created_at=datetime.now(),
+            updated_at=datetime.now(),
+            metadata={}
+        )
+    
+        self.docker_manager.create_rabbitmq_container.return_value = mock_container_info
+    
+&gt;       response = self.osb_handler.provision_instance(
+            instance_id="new-instance",
+            service_id=Config.SERVICE_ID,
+            plan_id=Config.PLAN_ID,
+            parameters={}
+        )
+
+tests/unit/test_osb_compliance.py:272: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+app/utils/logging.py:122: in wrapper
+    result = func(*args, **kwargs)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;app.handlers.osb_handler.OSBHandler object at 0x10871d580&gt;
+instance_id = 'new-instance', service_id = 'rabbitmq-service'
+plan_id = 'small-plan', parameters = {}
+
+    @log_api_request
+    def provision_instance(
+        self,
+        instance_id: str,
+        service_id: str,
+        plan_id: str,
+        parameters: OSBParameters = None
+    ) -&gt; OSBResponse:
+        """
+        Provision a new service instance.
+    
+        Args:
+            instance_id: Unique identifier for the service instance
+            service_id: Service ID from catalog
+            plan_id: Plan ID from catalog
+            parameters: Optional provisioning parameters
+    
+        Returns:
+            OSB-compliant provisioning response
+    
+        Raises:
+            OSBError: If provisioning fails
+        """
+        logger.info(f"Provisioning instance '{instance_id}' with service '{service_id}' and plan '{plan_id}'")
+    
+        # Validate request
+        self.validate_provision_request(service_id, plan_id, parameters)
+    
+        # Check if instance already exists
+        if self.state_manager.instance_exists(instance_id):
+            logger.warning(f"Instance '{instance_id}' already exists")
+            raise InstanceAlreadyExistsError(instance_id)
+    
+        try:
+            # Extract parameters
+            params = parameters or {}
+            management_port = params.get('management_port', Config.MANAGEMENT_PORT)
+            amqp_port = params.get('amqp_port', Config.AMQP_PORT)
+    
+            # Validate port parameters
+            if not (1024 &lt;= management_port &lt;= 65535):
+                raise ValidationError('management_port', f'Port must be between 1024 and 65535, got {management_port}')
+            if not (1024 &lt;= amqp_port &lt;= 65535):
+                raise ValidationError('amqp_port', f'Port must be between 1024 and 65535, got {amqp_port}')
+            if management_port == amqp_port:
+                raise ValidationError('ports', 'Management port and AMQP port cannot be the same')
+    
+            # Create RabbitMQ container
+            logger.info(f"Creating RabbitMQ container for instance '{instance_id}'")
+            container_info = self.docker_manager.create_rabbitmq_container(
+                instance_id=instance_id,
+                management_port=management_port,
+                amqp_port=amqp_port
+            )
+    
+            # Store instance state
+            logger.info(f"Storing instance state for '{instance_id}'")
+            self.state_manager.store_instance(instance_id, container_info)
+    
+            # Prepare OSB response
+            response = {
+                "dashboard_url": container_info.dashboard_url,
+                "operation": f"provision-{instance_id}",
+                "metadata": {
+                    "instance_id": instance_id,
+                    "container_id": container_info.container_id,
+                    "container_name": container_info.container_name,
+                    "management_port": management_port,
+                    "amqp_port": amqp_port,
+                    "status": container_info.status,
+                    "created_at": container_info.created_at.isoformat(),
+                    "credentials": {
+                        "username": Config.RABBITMQ_DEFAULT_USER,
+                        "password": Config.RABBITMQ_DEFAULT_PASS,
+                        "management_url": container_info.dashboard_url,
+                        "amqp_url": f"amqp://{Config.RABBITMQ_DEFAULT_USER}:{Config.RABBITMQ_DEFAULT_PASS}@localhost:{amqp_port}/"
+                    }
+                }
+            }
+    
+            logger.info(f"Successfully provisioned instance '{instance_id}' with container '{container_info.container_id}'")
+            return response
+    
+        except ContainerOperationError as e:
+            logger.error(f"Container operation failed during provisioning of '{instance_id}': {e}")
+            # Clean up any partial state
+            self.state_manager.remove_instance(instance_id)
+            raise e
+        except ValidationError as e:
+            # Re-raise validation errors as-is
+            raise e
+        except Exception as e:
+            logger.error(f"Unexpected error during provisioning of '{instance_id}': {e}")
+            # Clean up any partial state
+            self.state_manager.remove_instance(instance_id)
+&gt;           raise OSBError(
+                message=f"Failed to provision instance '{instance_id}': {str(e)}",
+                error_code="ProvisioningFailed",
+                http_status=500
+            )
+E           app.models.exceptions.OSBError: OSBError(ProvisioningFailed): Failed to provision instance 'new-instance': OSBError(InstanceIdMismatch): Container info instance_id 'test-instance' does not match provided instance_id 'new-instance'
+
+app/handlers/osb_handler.py:244: OSBError</failure></testcase><testcase classname="tests.unit.test_osb_compliance.TestOSBSpecificationCompliance" name="test_content_type_requirements" time="0.001" /><testcase classname="tests.unit.test_osb_compliance.TestOSBSpecificationCompliance" name="test_osb_version_compatibility" time="0.000" /><testcase classname="tests.unit.test_osb_compliance.TestOSBSpecificationCompliance" name="test_service_metadata_compliance" time="0.001" /><testcase classname="tests.unit.test_osb_compliance.TestOSBSpecificationCompliance" name="test_plan_metadata_compliance" time="0.000" /><testcase classname="tests.unit.test_osb_compliance.TestOSBSpecificationCompliance" name="test_parameter_schema_compliance" time="0.000" /><testcase classname="tests.unit.test_osb_compliance.TestOSBSpecificationCompliance" name="test_async_operations_support" time="0.001"><failure message="TypeError: provision_instance() got an unexpected keyword argument 'accepts_incomplete'">self = &lt;tests.unit.test_osb_compliance.TestOSBSpecificationCompliance object at 0x107e61a90&gt;
+
+    def test_async_operations_support(self):
+        """Test async operations support (even though we don't use them)."""
+        # OSB spec allows for async operations
+        # Our implementation is synchronous, but should handle accepts_incomplete parameter
+    
+        # Provision should work with accepts_incomplete=true
+        mock_container_info = ContainerInfo(
+            instance_id="async-test",
+            container_id="abc123def456",
+            container_name="osb-rabbitmq-async-test",
+            status="running",
+            management_port=15672,
+            amqp_port=5672,
+            dashboard_url="http://localhost:15672",
+            created_at=datetime.now(),
+            updated_at=datetime.now(),
+            metadata={}
+        )
+    
+        self.docker_manager.create_rabbitmq_container.return_value = mock_container_info
+    
+        # Should work normally (we don't actually use async operations)
+&gt;       response = self.osb_handler.provision_instance(
+            instance_id="async-test",
+            service_id=Config.SERVICE_ID,
+            plan_id=Config.PLAN_ID,
+            parameters={},
+            accepts_incomplete=True
+        )
+
+tests/unit/test_osb_compliance.py:422: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+args = (&lt;app.handlers.osb_handler.OSBHandler object at 0x108798970&gt;,)
+kwargs = {'accepts_incomplete': True, 'instance_id': 'async-test', 'parameters': {}, 'plan_id': 'small-plan', ...}
+logger = &lt;Logger app.handlers.osb_handler (INFO)&gt;
+start_time = datetime.datetime(2025, 8, 1, 15, 23, 24, 311054), duration = 2e-06
+
+    @wraps(func)
+    def wrapper(*args, **kwargs):
+        logger = logging.getLogger(func.__module__)
+    
+        # Log request start
+        logger.info(
+            "API request started",
+            extra={
+                'endpoint': func.__name__,
+                'function_args': str(args),
+                'function_kwargs': {k: v for k, v in kwargs.items() if k != 'password'}
+            }
+        )
+    
+        start_time = datetime.now()
+    
+        try:
+&gt;           result = func(*args, **kwargs)
+E           TypeError: provision_instance() got an unexpected keyword argument 'accepts_incomplete'
+
+app/utils/logging.py:122: TypeError</failure></testcase><testcase classname="tests.unit.test_osb_compliance.TestOSBSpecificationCompliance" name="test_context_support" time="0.001"><failure message="TypeError: provision_instance() got an unexpected keyword argument 'context'">self = &lt;tests.unit.test_osb_compliance.TestOSBSpecificationCompliance object at 0x107e61d90&gt;
+
+    def test_context_support(self):
+        """Test context support in provision requests."""
+        # OSB spec supports context in provision requests
+        mock_container_info = ContainerInfo(
+            instance_id="context-test",
+            container_id="abc123def456",
+            container_name="osb-rabbitmq-context-test",
+            status="running",
+            management_port=15672,
+            amqp_port=5672,
+            dashboard_url="http://localhost:15672",
+            created_at=datetime.now(),
+            updated_at=datetime.now(),
+            metadata={}
+        )
+    
+        self.docker_manager.create_rabbitmq_container.return_value = mock_container_info
+    
+        # Should handle context in provision request
+&gt;       response = self.osb_handler.provision_instance(
+            instance_id="context-test",
+            service_id=Config.SERVICE_ID,
+            plan_id=Config.PLAN_ID,
+            parameters={},
+            context={
+                "platform": "kubernetes",
+                "namespace": "test-namespace"
+            }
+        )
+
+tests/unit/test_osb_compliance.py:453: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+args = (&lt;app.handlers.osb_handler.OSBHandler object at 0x1088b5880&gt;,)
+kwargs = {'context': {'namespace': 'test-namespace', 'platform': 'kubernetes'}, 'instance_id': 'context-test', 'parameters': {}, 'plan_id': 'small-plan', ...}
+logger = &lt;Logger app.handlers.osb_handler (INFO)&gt;
+start_time = datetime.datetime(2025, 8, 1, 15, 23, 24, 318213), duration = 2e-06
+
+    @wraps(func)
+    def wrapper(*args, **kwargs):
+        logger = logging.getLogger(func.__module__)
+    
+        # Log request start
+        logger.info(
+            "API request started",
+            extra={
+                'endpoint': func.__name__,
+                'function_args': str(args),
+                'function_kwargs': {k: v for k, v in kwargs.items() if k != 'password'}
+            }
+        )
+    
+        start_time = datetime.now()
+    
+        try:
+&gt;           result = func(*args, **kwargs)
+E           TypeError: provision_instance() got an unexpected keyword argument 'context'
+
+app/utils/logging.py:122: TypeError</failure></testcase><testcase classname="tests.unit.test_osb_compliance.TestOSBSpecificationCompliance" name="test_originating_identity_support" time="0.001"><failure message="TypeError: provision_instance() got an unexpected keyword argument 'originating_identity'">self = &lt;tests.unit.test_osb_compliance.TestOSBSpecificationCompliance object at 0x107e61bb0&gt;
+
+    def test_originating_identity_support(self):
+        """Test originating identity support."""
+        # OSB spec supports X-Broker-API-Originating-Identity header
+        # Our implementation should handle it gracefully
+    
+        mock_container_info = ContainerInfo(
+            instance_id="identity-test",
+            container_id="abc123def456",
+            container_name="osb-rabbitmq-identity-test",
+            status="running",
+            management_port=15672,
+            amqp_port=5672,
+            dashboard_url="http://localhost:15672",
+            created_at=datetime.now(),
+            updated_at=datetime.now(),
+            metadata={}
+        )
+    
+        self.docker_manager.create_rabbitmq_container.return_value = mock_container_info
+    
+        # Should handle originating identity
+&gt;       response = self.osb_handler.provision_instance(
+            instance_id="identity-test",
+            service_id=Config.SERVICE_ID,
+            plan_id=Config.PLAN_ID,
+            parameters={},
+            originating_identity={
+                "platform": "kubernetes",
+                "value": "system:serviceaccount:test:test-user"
+            }
+        )
+
+tests/unit/test_osb_compliance.py:487: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+args = (&lt;app.handlers.osb_handler.OSBHandler object at 0x1085fd430&gt;,)
+kwargs = {'instance_id': 'identity-test', 'originating_identity': {'platform': 'kubernetes', 'value': 'system:serviceaccount:test:test-user'}, 'parameters': {}, 'plan_id': 'small-plan', ...}
+logger = &lt;Logger app.handlers.osb_handler (INFO)&gt;
+start_time = datetime.datetime(2025, 8, 1, 15, 23, 24, 325281), duration = 2e-06
+
+    @wraps(func)
+    def wrapper(*args, **kwargs):
+        logger = logging.getLogger(func.__module__)
+    
+        # Log request start
+        logger.info(
+            "API request started",
+            extra={
+                'endpoint': func.__name__,
+                'function_args': str(args),
+                'function_kwargs': {k: v for k, v in kwargs.items() if k != 'password'}
+            }
+        )
+    
+        start_time = datetime.now()
+    
+        try:
+&gt;           result = func(*args, **kwargs)
+E           TypeError: provision_instance() got an unexpected keyword argument 'originating_identity'
+
+app/utils/logging.py:122: TypeError</failure></testcase><testcase classname="tests.unit.test_osb_handler.TestOSBHandler" name="test_init_success" time="0.000" /><testcase classname="tests.unit.test_osb_handler.TestOSBHandler" name="test_init_missing_state_manager" time="0.000" /><testcase classname="tests.unit.test_osb_handler.TestOSBHandler" name="test_init_missing_docker_manager" time="0.000" /><testcase classname="tests.unit.test_osb_handler.TestOSBHandler" name="test_get_catalog" time="0.001" /><testcase classname="tests.unit.test_osb_handler.TestOSBHandler" name="test_provision_instance_success" time="0.001" /><testcase classname="tests.unit.test_osb_handler.TestOSBHandler" name="test_provision_instance_default_parameters" time="0.001" /><testcase classname="tests.unit.test_osb_handler.TestOSBHandler" name="test_provision_instance_already_exists" time="0.001" /><testcase classname="tests.unit.test_osb_handler.TestOSBHandler" name="test_provision_instance_invalid_service_id" time="0.001" /><testcase classname="tests.unit.test_osb_handler.TestOSBHandler" name="test_provision_instance_invalid_plan_id" time="0.001" /><testcase classname="tests.unit.test_osb_handler.TestOSBHandler" name="test_provision_instance_invalid_port_parameters" time="0.001" /><testcase classname="tests.unit.test_osb_handler.TestOSBHandler" name="test_provision_instance_container_creation_failure" time="0.001" /><testcase classname="tests.unit.test_osb_handler.TestOSBHandler" name="test_deprovision_instance_success" time="0.001" /><testcase classname="tests.unit.test_osb_handler.TestOSBHandler" name="test_deprovision_instance_not_found" time="0.001" /><testcase classname="tests.unit.test_osb_handler.TestOSBHandler" name="test_deprovision_instance_container_removal_failure" time="0.001" /><testcase classname="tests.unit.test_osb_handler.TestOSBHandler" name="test_validate_provision_request_success" time="0.000" /><testcase classname="tests.unit.test_osb_handler.TestOSBHandler" name="test_validate_provision_request_empty_service_id" time="0.000" /><testcase classname="tests.unit.test_osb_handler.TestOSBHandler" name="test_validate_provision_request_invalid_parameters" time="0.000" /><testcase classname="tests.unit.test_osb_handler.TestOSBHandler" name="test_get_instance_info_success" time="0.001" /><testcase classname="tests.unit.test_osb_handler.TestOSBHandler" name="test_get_instance_info_status_update" time="0.001" /><testcase classname="tests.unit.test_osb_handler.TestOSBHandler" name="test_get_instance_info_not_found" time="0.000" /><testcase classname="tests.unit.test_osb_handler.TestOSBHandler" name="test_list_instances_success" time="0.001" /><testcase classname="tests.unit.test_osb_handler.TestOSBHandler" name="test_list_instances_with_errors" time="0.001" /><testcase classname="tests.unit.test_osb_handler.TestOSBHandler" name="test_health_check_healthy" time="0.000" /><testcase classname="tests.unit.test_osb_handler.TestOSBHandler" name="test_health_check_docker_unhealthy" time="0.000" /><testcase classname="tests.unit.test_osb_handler.TestOSBHandler" name="test_health_check_exception" time="0.000" /><testcase classname="tests.unit.test_property_based.TestStateManagerProperties" name="test_store_and_retrieve_instance" time="0.283" /><testcase classname="tests.unit.test_property_based.TestStateManagerProperties" name="test_instance_exists_consistency" time="0.065" /><testcase classname="tests.unit.test_property_based.TestStateManagerProperties" name="test_list_instances_count" time="0.080"><failure message="AttributeError: 'str' object has no attribute 'instance_id'&#10;Falsifying example: test_list_instances_count(&#10;    self=&lt;tests.unit.test_property_based.TestStateManagerProperties object at 0x107ef59a0&gt;,&#10;    instance_ids=['0'],&#10;)">self = &lt;tests.unit.test_property_based.TestStateManagerProperties object at 0x107ef59a0&gt;
+
+    @given(st.lists(valid_instance_ids, min_size=0, max_size=20, unique=True))
+&gt;   def test_list_instances_count(self, instance_ids):
+
+tests/unit/test_property_based.py:96: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/unit/test_property_based.py:115: in test_list_instances_count
+    retrieved_ids = {inst.instance_id for inst in instances}
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+.0 = &lt;list_iterator object at 0x108aa9c10&gt;
+
+&gt;   retrieved_ids = {inst.instance_id for inst in instances}
+E   AttributeError: 'str' object has no attribute 'instance_id'
+E   Falsifying example: test_list_instances_count(
+E       self=&lt;tests.unit.test_property_based.TestStateManagerProperties object at 0x107ef59a0&gt;,
+E       instance_ids=['0'],
+E   )
+
+tests/unit/test_property_based.py:115: AttributeError</failure></testcase><testcase classname="tests.unit.test_property_based.TestStateManagerProperties" name="test_store_overwrites_existing" time="0.348" /><testcase classname="tests.unit.test_property_based.TestStateManagerProperties" name="test_remove_instances_independently" time="0.226" /><testcase classname="tests.unit.test_property_based.TestStateManagerProperties" name="test_remove_nonexistent_instance" time="0.069" /><testcase classname="tests.unit.test_property_based.TestStateManagerEdgeCases" name="test_empty_instance_id" time="0.900" /><testcase classname="tests.unit.test_property_based.TestStateManagerEdgeCases" name="test_whitespace_instance_id" time="0.059" /><testcase classname="tests.unit.test_property_based.TestStateManagerEdgeCases" name="test_special_characters_instance_id" time="0.051" /><testcase classname="tests.unit.test_property_based.TestStateManagerEdgeCases" name="test_concurrent_access_simulation" time="0.001"><failure message="AttributeError: 'str' object has no attribute 'instance_id'">self = &lt;tests.unit.test_property_based.TestStateManagerEdgeCases object at 0x107dee2b0&gt;
+
+    def test_concurrent_access_simulation(self):
+        """Simulate concurrent access patterns."""
+        state_manager = StateManager()
+    
+        # Simulate rapid store/remove operations
+        for i in range(100):
+            instance_id = f"concurrent-test-{i % 10}"  # Reuse IDs to create conflicts
+            container_info = create_container_info(instance_id, f"container-{i}", 15672 + i, 5672 + i)
+    
+            state_manager.store_instance(instance_id, container_info)
+    
+            if i % 3 == 0:  # Remove every third instance
+                state_manager.remove_instance(instance_id)
+    
+        # State should be consistent
+        instances = state_manager.list_instances()
+        for instance in instances:
+&gt;           assert state_manager.instance_exists(instance.instance_id)
+E           AttributeError: 'str' object has no attribute 'instance_id'
+
+tests/unit/test_property_based.py:334: AttributeError</failure></testcase><testcase classname="tests.unit.test_property_based.TestStateManagerEdgeCases" name="test_state_machine" time="0.000"><failure message="hypothesis.errors.InvalidArgument: Using `@settings` on a test without `@given` is completely pointless.">msg = 'Using `@settings` on a test without `@given` is completely pointless.'
+
+    def raise_hypothesis_usage_error(msg):
+&gt;       raise InvalidArgument(msg)
+E       hypothesis.errors.InvalidArgument: Using `@settings` on a test without `@given` is completely pointless.
+
+../../Library/Python/3.9/lib/python/site-packages/_hypothesis_pytestplugin.py:205: InvalidArgument</failure></testcase><testcase classname="tests.unit.test_property_based.TestContainerInfoProperties" name="test_container_info_creation" time="0.448" /><testcase classname="tests.unit.test_property_based.TestContainerInfoProperties" name="test_container_info_serialization" time="0.231" /><testcase classname="tests.unit.test_property_based.TestStateManagerStateMachine" name="runTest" time="3.169"><failure message="AttributeError: 'str' object has no attribute 'instance_id'&#10;Falsifying example:&#10;state = StateManagerStateMachine()&#10;state.instances_consistent()&#10;state.list_count_consistent()&#10;v1 = state.add_instance_id(instance_id='0')&#10;state.instances_consistent()&#10;state.list_count_consistent()&#10;state.store_instance(amqp_port=1024, container_id='000000000000', instance_id=v1, mgmt_port=1025)&#10;state.instances_consistent()&#10;state.list_count_consistent()&#10;state.list_instances()&#10;state.teardown()">self = &lt;hypothesis.stateful.StateManagerStateMachine.TestCase testMethod=runTest&gt;
+
+    def runTest(self):
+&gt;       run_state_machine_as_test(cls, settings=self.settings)
+
+../../Library/Python/3.9/lib/python/site-packages/hypothesis/stateful.py:405: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../Library/Python/3.9/lib/python/site-packages/hypothesis/stateful.py:217: in run_state_machine_as_test
+    run_state_machine(state_machine_factory)
+../../Library/Python/3.9/lib/python/site-packages/hypothesis/stateful.py:113: in run_state_machine
+    @given(st.data())
+tests/unit/test_property_based.py:249: in list_instances
+    retrieved_ids = {inst.instance_id for inst in instances}
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+.0 = &lt;list_iterator object at 0x108fe0d90&gt;
+
+&gt;   retrieved_ids = {inst.instance_id for inst in instances}
+E   AttributeError: 'str' object has no attribute 'instance_id'
+E   Falsifying example:
+E   state = StateManagerStateMachine()
+E   state.instances_consistent()
+E   state.list_count_consistent()
+E   v1 = state.add_instance_id(instance_id='0')
+E   state.instances_consistent()
+E   state.list_count_consistent()
+E   state.store_instance(amqp_port=1024, container_id='000000000000', instance_id=v1, mgmt_port=1025)
+E   state.instances_consistent()
+E   state.list_count_consistent()
+E   state.list_instances()
+E   state.teardown()
+
+tests/unit/test_property_based.py:249: AttributeError</failure></testcase><testcase classname="tests.unit.test_resource_validation.TestContainerResourceValidation" name="test_container_memory_limits" time="0.001" /><testcase classname="tests.unit.test_resource_validation.TestContainerResourceValidation" name="test_container_cpu_limits" time="0.001"><failure message="assert None is not None">self = &lt;tests.unit.test_resource_validation.TestContainerResourceValidation object at 0x10810b730&gt;
+
+    def test_container_cpu_limits(self):
+        """Test CPU limit validation for containers."""
+        # Mock container with CPU stats
+        mock_container = Mock()
+        mock_container.id = "test-container-id"
+        mock_container.stats.return_value = iter([{
+            'cpu_stats': {
+                'cpu_usage': {
+                    'total_usage': 1000000000,  # 1 second of CPU time
+                    'percpu_usage': [500000000, 500000000]
+                },
+                'system_cpu_usage': 10000000000,  # 10 seconds total system time
+                'online_cpus': 2
+            },
+            'precpu_stats': {
+                'cpu_usage': {
+                    'total_usage': 900000000,
+                    'percpu_usage': [450000000, 450000000]
+                },
+                'system_cpu_usage': 9000000000,
+                'online_cpus': 2
+            }
+        }])
+    
+        self.mock_client.containers.get.return_value = mock_container
+    
+        # Get container info
+        container_info = self.docker_manager.get_container_info("test-container-id")
+    
+        # Should be able to retrieve container info
+&gt;       assert container_info is not None
+E       assert None is not None
+
+tests/unit/test_resource_validation.py:80: AssertionError</failure></testcase><testcase classname="tests.unit.test_resource_validation.TestContainerResourceValidation" name="test_container_port_validation" time="0.007"><failure message="app.models.exceptions.OSBError: OSBError(UnexpectedError): Unexpected error during create: Invalid management_port: 70000">args = (&lt;app.managers.docker_manager.DockerManager object at 0x108f65c70&gt;,)
+kwargs = {'amqp_port': 5672, 'instance_id': 'test-70000-5672', 'management_port': 70000}
+
+    @wraps(func)
+    def wrapper(*args, **kwargs):
+        try:
+&gt;           return func(*args, **kwargs)
+
+app/utils/error_handling.py:32: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+app/utils/logging.py:175: in wrapper
+    result = func(*args, **kwargs)
+app/managers/docker_manager.py:118: in create_rabbitmq_container
+    container_info = ContainerInfo(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = ContainerInfo(instance_id='test-70000-5672', container_id='container-65534-65535', container_name='osb-rabbitmq-test-7...{'RABBITMQ_DEFAULT_USER': 'guest', 'RABBITMQ_DEFAULT_PASS': 'guest'}, 'ports': {'15672/tcp': 70000, '5672/tcp': 5672}})
+
+    def __post_init__(self):
+        """Validate container info after initialization."""
+        if not self.instance_id:
+            raise ValueError("instance_id cannot be empty")
+        if not self.container_id:
+            raise ValueError("container_id cannot be empty")
+        if not self.container_name:
+            raise ValueError("container_name cannot be empty")
+        if not (1 &lt;= self.management_port &lt;= 65535):
+&gt;           raise ValueError(f"Invalid management_port: {self.management_port}")
+E           ValueError: Invalid management_port: 70000
+
+app/models/container.py:32: ValueError
+
+During handling of the above exception, another exception occurred:
+
+self = &lt;tests.unit.test_resource_validation.TestContainerResourceValidation object at 0x10810b8e0&gt;
+
+    def test_container_port_validation(self):
+        """Test port allocation and validation."""
+        test_cases = [
+            # (management_port, amqp_port, should_succeed)
+            (15672, 5672, True),    # Standard ports
+            (15673, 5673, True),    # Custom ports
+            (1024, 1025, True),     # Minimum valid ports
+            (65534, 65535, True),   # Maximum valid ports
+            (80, 443, False),       # Privileged ports (should fail in validation)
+            (70000, 5672, False),   # Invalid port range
+            (15672, 70000, False),  # Invalid port range
+            (15672, 15672, False),  # Same ports (should fail)
+        ]
+    
+        for mgmt_port, amqp_port, should_succeed in test_cases:
+            # Reset mocks
+            self.mock_client.reset_mock()
+    
+            if should_succeed:
+                # Mock successful creation
+                mock_container = Mock()
+                mock_container.id = f"container-{mgmt_port}-{amqp_port}"
+                mock_container.name = f"osb-rabbitmq-test-{mgmt_port}-{amqp_port}"
+                mock_container.status = "running"
+                mock_container.reload = Mock()
+    
+                self.mock_client.containers.list.return_value = []
+                self.mock_client.containers.run.return_value = mock_container
+    
+                # Should succeed
+                container_info = self.docker_manager.create_rabbitmq_container(
+                    instance_id=f"test-{mgmt_port}-{amqp_port}",
+                    management_port=mgmt_port,
+                    amqp_port=amqp_port
+                )
+    
+                assert container_info is not None
+                assert container_info.management_port == mgmt_port
+                assert container_info.amqp_port == amqp_port
+    
+            else:
+                # Should fail validation (either in our code or Docker)
+                # For now, we'll test that our code handles it gracefully
+                try:
+&gt;                   container_info = self.docker_manager.create_rabbitmq_container(
+                        instance_id=f"test-{mgmt_port}-{amqp_port}",
+                        management_port=mgmt_port,
+                        amqp_port=amqp_port
+                    )
+
+tests/unit/test_resource_validation.py:127: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+args = (&lt;app.managers.docker_manager.DockerManager object at 0x108f65c70&gt;,)
+kwargs = {'amqp_port': 5672, 'instance_id': 'test-70000-5672', 'management_port': 70000}
+
+    @wraps(func)
+    def wrapper(*args, **kwargs):
+        try:
+            return func(*args, **kwargs)
+        except docker.errors.ImageNotFound as e:
+            logger.error(f"Docker image not found during {operation}: {e}")
+            raise ContainerOperationError(
+                operation=operation,
+                container_name=container_name,
+                cause=f"Docker image not found: {str(e)}"
+            )
+        except docker.errors.ContainerError as e:
+            logger.error(f"Docker container error during {operation}: {e}")
+            raise ContainerOperationError(
+                operation=operation,
+                container_name=container_name,
+                cause=f"Container error: {str(e)}"
+            )
+        except docker.errors.NotFound as e:
+            logger.error(f"Docker resource not found during {operation}: {e}")
+            raise ContainerOperationError(
+                operation=operation,
+                container_name=container_name,
+                cause=f"Resource not found: {str(e)}"
+            )
+        except docker.errors.APIError as e:
+            logger.error(f"Docker API error during {operation}: {e}")
+            status_code = getattr(e, 'status_code', None)
+            if status_code == 409:
+                # Conflict - container already exists or similar
+                raise ContainerOperationError(
+                    operation=operation,
+                    container_name=container_name,
+                    cause=f"Resource conflict: {str(e)}"
+                )
+            elif status_code == 404:
+                # Not found
+                raise ContainerOperationError(
+                    operation=operation,
+                    container_name=container_name,
+                    cause=f"Resource not found: {str(e)}"
+                )
+            elif status_code and status_code &gt;= 500:
+                # Server error
+                raise ServiceUnavailableError(
+                    f"Docker daemon error during {operation}: {str(e)}"
+                )
+            else:
+                # Other API errors
+                raise ContainerOperationError(
+                    operation=operation,
+                    container_name=container_name,
+                    cause=f"Docker API error: {str(e)}"
+                )
+        except docker.errors.DockerException as e:
+            logger.error(f"Docker exception during {operation}: {e}")
+            raise ServiceUnavailableError(
+                f"Docker service unavailable during {operation}: {str(e)}"
+            )
+        except ConnectionError as e:
+            logger.error(f"Connection error during {operation}: {e}")
+            raise ServiceUnavailableError(
+                f"Cannot connect to Docker daemon during {operation}: {str(e)}"
+            )
+        except (ContainerOperationError, OSBError, ServiceUnavailableError):
+            # Re-raise our own application exceptions without modification
+            raise
+        except Exception as e:
+            logger.error(f"Unexpected error during {operation}: {e}")
+            logger.error(f"Traceback: {traceback.format_exc()}")
+&gt;           raise OSBError(
+                message=f"Unexpected error during {operation}: {str(e)}",
+                error_code="UnexpectedError",
+                http_status=500
+            )
+E           app.models.exceptions.OSBError: OSBError(UnexpectedError): Unexpected error during create: Invalid management_port: 70000
+
+app/utils/error_handling.py:99: OSBError</failure></testcase><testcase classname="tests.unit.test_resource_validation.TestContainerResourceValidation" name="test_container_network_resource_usage" time="0.001"><failure message="assert None is not None">self = &lt;tests.unit.test_resource_validation.TestContainerResourceValidation object at 0x107e507f0&gt;
+
+    def test_container_network_resource_usage(self):
+        """Test network resource usage validation."""
+        # Mock container with network stats
+        mock_container = Mock()
+        mock_container.id = "test-container-id"
+        mock_container.attrs = {
+            'NetworkSettings': {
+                'Networks': {
+                    'bridge': {
+                        'IPAddress': '172.17.0.2',
+                        'Gateway': '172.17.0.1',
+                        'MacAddress': '02:42:ac:11:00:02'
+                    }
+                },
+                'Ports': {
+                    '15672/tcp': [{'HostIp': '0.0.0.0', 'HostPort': '15672'}],
+                    '5672/tcp': [{'HostIp': '0.0.0.0', 'HostPort': '5672'}]
+                }
+            }
+        }
+    
+        self.mock_client.containers.get.return_value = mock_container
+    
+        # Get container info
+        container_info = self.docker_manager.get_container_info("test-container-id")
+    
+        # Should retrieve network information
+&gt;       assert container_info is not None
+E       assert None is not None
+
+tests/unit/test_resource_validation.py:164: AssertionError</failure></testcase><testcase classname="tests.unit.test_resource_validation.TestContainerResourceValidation" name="test_container_storage_resource_usage" time="0.001"><failure message="assert None is not None">self = &lt;tests.unit.test_resource_validation.TestContainerResourceValidation object at 0x107ec8ac0&gt;
+
+    def test_container_storage_resource_usage(self):
+        """Test storage resource usage validation."""
+        # Mock container with storage stats
+        mock_container = Mock()
+        mock_container.id = "test-container-id"
+        mock_container.attrs = {
+            'Mounts': [
+                {
+                    'Type': 'volume',
+                    'Name': 'rabbitmq-data',
+                    'Source': '/var/lib/docker/volumes/rabbitmq-data/_data',
+                    'Destination': '/var/lib/rabbitmq',
+                    'Driver': 'local',
+                    'Mode': 'rw',
+                    'RW': True,
+                    'Propagation': 'rprivate'
+                }
+            ],
+            'Config': {
+                'Image': 'rabbitmq:3-management'
+            }
+        }
+    
+        self.mock_client.containers.get.return_value = mock_container
+    
+        # Get container info
+        container_info = self.docker_manager.get_container_info("test-container-id")
+    
+        # Should retrieve storage information
+&gt;       assert container_info is not None
+E       assert None is not None
+
+tests/unit/test_resource_validation.py:196: AssertionError</failure></testcase><testcase classname="tests.unit.test_resource_validation.TestContainerResourceValidation" name="test_container_resource_cleanup" time="0.001" /><testcase classname="tests.unit.test_resource_validation.TestContainerResourceValidation" name="test_multiple_container_resource_isolation" time="0.002" /><testcase classname="tests.unit.test_resource_validation.TestContainerResourceValidation" name="test_container_health_check_resources" time="0.001"><failure message="assert False is True">self = &lt;tests.unit.test_resource_validation.TestContainerResourceValidation object at 0x107e39f10&gt;
+
+    def test_container_health_check_resources(self):
+        """Test container health check resource usage."""
+        # Mock container with health check
+        mock_container = Mock()
+        mock_container.id = "test-container-id"
+        mock_container.attrs = {
+            'State': {
+                'Status': 'running',
+                'Health': {
+                    'Status': 'healthy',
+                    'FailingStreak': 0,
+                    'Log': [
+                        {
+                            'Start': '2025-01-08T10:30:00Z',
+                            'End': '2025-01-08T10:30:01Z',
+                            'ExitCode': 0,
+                            'Output': 'Health check passed'
+                        }
+                    ]
+                }
+            }
+        }
+    
+        self.mock_client.containers.get.return_value = mock_container
+    
+        # Check if container is running (includes health check)
+        is_running = self.docker_manager.is_container_running("test-container-id")
+    
+        # Should be running
+&gt;       assert is_running is True
+E       assert False is True
+
+tests/unit/test_resource_validation.py:283: AssertionError</failure></testcase><testcase classname="tests.unit.test_resource_validation.TestContainerResourceValidation" name="test_container_resource_limits_enforcement" time="0.001" /><testcase classname="tests.unit.test_resource_validation.TestContainerResourceValidation" name="test_container_restart_policy_validation" time="0.001" /><testcase classname="tests.unit.test_resource_validation.TestContainerResourceValidation" name="test_container_resource_monitoring" time="0.001" /><testcase classname="tests.unit.test_resource_validation.TestContainerResourceValidation" name="test_container_cleanup_resource_validation" time="0.002" /><testcase classname="tests.unit.test_resource_validation.TestContainerResourceValidation" name="test_port_conflict_resource_validation" time="0.001" /><testcase classname="tests.unit.test_resource_validation.TestContainerResourceValidation" name="test_resource_usage_health_check" time="0.001" /><testcase classname="tests.unit.test_resource_validation.TestContainerResourceValidation" name="test_container_image_resource_validation" time="0.001" /><testcase classname="tests.unit.test_startup_shutdown.TestConfigurationProfiles" name="test_config_validation" time="0.000" /><testcase classname="tests.unit.test_startup_shutdown.TestConfigurationProfiles" name="test_config_values" time="0.000" /><testcase classname="tests.unit.test_startup_shutdown.TestConfigurationProfiles" name="test_container_name_generation" time="0.000" /><testcase classname="tests.unit.test_startup_shutdown.TestConfigurationProfiles" name="test_dashboard_url_generation" time="0.000" /><testcase classname="tests.unit.test_startup_shutdown.TestApplicationEntryPoint" name="test_app_py_exists" time="0.000" /><testcase classname="tests.unit.test_startup_shutdown.TestApplicationEntryPoint" name="test_deploy_py_exists" time="0.000" /><testcase classname="tests.unit.test_startup_shutdown.TestApplicationEntryPoint" name="test_configuration_files_exist" time="0.000" /><testcase classname="tests.unit.test_startup_shutdown.TestApplicationEntryPoint" name="test_deployment_files_exist" time="0.000" /><testcase classname="tests.unit.test_startup_shutdown.TestConfigurationLoader" name="test_config_loader_import" time="0.001" /><testcase classname="tests.unit.test_startup_shutdown.TestConfigurationLoader" name="test_load_env_file" time="0.000" /><testcase classname="tests.unit.test_startup_shutdown.TestConfigurationLoader" name="test_get_available_profiles" time="0.000" /><testcase classname="tests.unit.test_startup_shutdown.TestConfigurationLoader" name="test_validate_profile" time="0.000" /><testcase classname="tests.unit.test_startup_shutdown.TestStartupShutdownIntegration" name="test_environment_variables_handling" time="0.000" /><testcase classname="tests.unit.test_startup_shutdown.TestStartupShutdownIntegration" name="test_python_version_check" time="0.000" /><testcase classname="tests.unit.test_startup_shutdown.TestStartupShutdownIntegration" name="test_required_modules_importable" time="0.000" /><testcase classname="tests.unit.test_startup_shutdown.TestStartupShutdownIntegration" name="test_application_structure" time="0.000" /><testcase classname="tests.unit.test_startup_shutdown.TestStartupShutdownIntegration" name="test_requirements_file_exists" time="0.000" /><testcase classname="tests.unit.test_startup_shutdown.TestDeploymentConfiguration" name="test_systemd_service_file_format" time="0.000" /><testcase classname="tests.unit.test_startup_shutdown.TestDeploymentConfiguration" name="test_docker_compose_file_format" time="0.000" /><testcase classname="tests.unit.test_startup_shutdown.TestDeploymentConfiguration" name="test_dockerfile_format" time="0.000" /><testcase classname="tests.unit.test_startup_shutdown.TestDeploymentConfiguration" name="test_kubernetes_deployment_format" time="0.000" /><testcase classname="tests.unit.test_state_manager.TestStateManager" name="test_store_instance_success" time="0.000" /><testcase classname="tests.unit.test_state_manager.TestStateManager" name="test_store_instance_empty_id" time="0.000" /><testcase classname="tests.unit.test_state_manager.TestStateManager" name="test_store_instance_invalid_container_info" time="0.000" /><testcase classname="tests.unit.test_state_manager.TestStateManager" name="test_store_instance_id_mismatch" time="0.001" /><testcase classname="tests.unit.test_state_manager.TestStateManager" name="test_get_instance_existing" time="0.000" /><testcase classname="tests.unit.test_state_manager.TestStateManager" name="test_get_instance_nonexistent" time="0.000" /><testcase classname="tests.unit.test_state_manager.TestStateManager" name="test_get_instance_empty_id" time="0.000" /><testcase classname="tests.unit.test_state_manager.TestStateManager" name="test_remove_instance_existing" time="0.000" /><testcase classname="tests.unit.test_state_manager.TestStateManager" name="test_remove_instance_nonexistent" time="0.000" /><testcase classname="tests.unit.test_state_manager.TestStateManager" name="test_remove_instance_empty_id" time="0.000" /><testcase classname="tests.unit.test_state_manager.TestStateManager" name="test_instance_exists_true" time="0.000" /><testcase classname="tests.unit.test_state_manager.TestStateManager" name="test_instance_exists_false" time="0.000" /><testcase classname="tests.unit.test_state_manager.TestStateManager" name="test_instance_exists_empty_id" time="0.000" /><testcase classname="tests.unit.test_state_manager.TestStateManager" name="test_list_instances_empty" time="0.000" /><testcase classname="tests.unit.test_state_manager.TestStateManager" name="test_list_instances_multiple" time="0.000" /><testcase classname="tests.unit.test_state_manager.TestStateManager" name="test_get_instance_count" time="0.000" /><testcase classname="tests.unit.test_state_manager.TestStateManager" name="test_clear_all_instances" time="0.000" /><testcase classname="tests.unit.test_state_manager.TestStateManager" name="test_get_instances_by_status" time="0.000" /><testcase classname="tests.unit.test_state_manager.TestStateManager" name="test_get_running_instances" time="0.000" /><testcase classname="tests.unit.test_state_manager.TestStateManager" name="test_update_instance_status" time="0.000" /><testcase classname="tests.unit.test_state_manager.TestStateManager" name="test_get_instance_or_raise_success" time="0.000" /><testcase classname="tests.unit.test_state_manager.TestStateManager" name="test_get_instance_or_raise_not_found" time="0.000" /><testcase classname="tests.unit.test_state_manager.TestStateManager" name="test_get_storage_info" time="0.000" /><testcase classname="tests.unit.test_state_manager.TestStateManager" name="test_thread_safety" time="0.001" /></testsuite></testsuites>

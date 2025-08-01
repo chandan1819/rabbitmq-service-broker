@@ -1,0 +1,32 @@
+# Flask web framework
+Flask==3.0.0
+Werkzeug==3.0.1
+
+# Docker SDK for Python
+docker==7.0.0
+
+# Testing framework and utilities
+pytest==7.4.3
+pytest-mock==3.12.0
+pytest-cov==4.1.0
+pytest-json-report==1.5.0
+
+# HTTP client for testing
+requests==2.31.0
+
+# JSON schema validation for OSB compliance testing
+jsonschema==4.20.0
+
+# System monitoring for performance tests
+psutil==5.9.6
+
+# Property-based testing
+hypothesis==6.92.1
+
+# Development and code quality tools
+black==23.11.0
+flake8==6.1.0
+mypy==1.7.1
+
+# Type hints for better code quality
+types-requests==2.31.0.10

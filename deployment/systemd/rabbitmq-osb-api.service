@@ -1,0 +1,44 @@
+[Unit]
+Description=RabbitMQ OSB API Service
+Documentation=https://github.com/your-org/rabbitmq-osb-api
+After=network.target docker.service
+Requires=docker.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=osb-api
+Group=osb-api
+WorkingDirectory=/opt/rabbitmq-osb-api
+Environment=PATH=/opt/rabbitmq-osb-api/venv/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+Environment=PYTHONPATH=/opt/rabbitmq-osb-api
+Environment=FLASK_HOST=0.0.0.0
+Environment=FLASK_PORT=5000
+Environment=LOG_LEVEL=INFO
+Environment=CONTAINER_NAME_PREFIX=osb-rabbitmq
+ExecStart=/opt/rabbitmq-osb-api/venv/bin/python /opt/rabbitmq-osb-api/app.py --profile production
+ExecReload=/bin/kill -HUP $MAINPID
+ExecStop=/bin/kill -TERM $MAINPID
+Restart=always
+RestartSec=10
+TimeoutStartSec=60
+TimeoutStopSec=30
+
+# Security settings
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/rabbitmq-osb-api/logs
+ReadWritePaths=/var/run/docker.sock
+
+# Resource limits
+LimitNOFILE=65536
+LimitNPROC=4096
+
+# Health check
+ExecStartPost=/bin/sleep 10
+ExecStartPost=/usr/bin/curl -f http://localhost:5000/health || exit 1
+
+[Install]
+WantedBy=multi-user.target
